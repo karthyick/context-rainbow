@@ -22,6 +22,13 @@ def load_clinotes(root: str | Path) -> tuple[OkfDocument, ...]:
     for detail in sorted((clinotes / "detail").glob("*.md")) if (clinotes / "detail").is_dir() else ():
         memory_id = detail.stem
         text = detail.read_text(encoding="utf-8")
-        title = next((line[2:].strip() for line in text.splitlines() if line.startswith("title:")), memory_id)
+        title = next(
+            (
+                line.split(":", 1)[1].strip()
+                for line in text.splitlines()
+                if line.startswith("title:")
+            ),
+            memory_id,
+        )
         documents.append(OkfDocument(id=f"clinotes:{memory_id}", type="project-memory", title=title, body=text, metadata={"source": "clinotes"}))
     return tuple(documents)

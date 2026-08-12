@@ -27,7 +27,18 @@ class ContextRainbow:
                 [document.id, document.title, *document.tags, *(r.get("target", "") for r in document.relationships)]
             ).lower()
             terms = [term for term in re.findall(r"[a-z0-9][a-z0-9._/-]+", haystack) if len(term) > 2]
-            hits = tuple(sorted({term for term in terms if term in prompt_lc}))
+            hits = tuple(
+                sorted(
+                    {
+                        term
+                        for term in terms
+                        if re.search(
+                            r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])",
+                            prompt_lc,
+                        )
+                    }
+                )
+            )
             if hits:
                 routed.append(RoutedDocument(document, tuple(f"term:{term}" for term in hits)))
         return tuple(sorted(routed, key=lambda item: (-len(item.reasons), item.document.id)))

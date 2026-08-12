@@ -26,10 +26,10 @@ def validate_sibling_colors(children: Iterable[object]) -> None:
     seen: dict[str, str] = {}
     for child in children:
         color = getattr(child, "color", None)
-        validate_color(color)
-        if color is None:
-            continue
         child_id = str(getattr(child, "id", "<unknown>"))
+        if color is None:
+            raise ColorValidationError(f"sibling {child_id!r} is missing a color")
+        validate_color(color)
         previous = seen.get(color)
         if previous is not None:
             raise ColorValidationError(

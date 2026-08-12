@@ -13,4 +13,5 @@ def test_clinotes_details_are_exposed_as_project_memory(tmp_path) -> None:
 
     loaded = load_clinotes(tmp_path)
     assert loaded[0].id == "clinotes:d1"
+    assert loaded[0].title == "Use refresh tokens"
     assert loaded[0].metadata["source"] == "clinotes"

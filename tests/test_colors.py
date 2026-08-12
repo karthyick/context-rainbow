@@ -24,3 +24,8 @@ def test_colors_can_repeat_in_different_branches() -> None:
 def test_unknown_color_is_rejected() -> None:
     with pytest.raises(ColorValidationError, match="unsupported color"):
         validate_sibling_colors([Node("a", "magenta")])
+
+
+def test_missing_color_is_rejected() -> None:
+    with pytest.raises(ColorValidationError, match="missing a color"):
+        validate_sibling_colors([Node("a", "blue"), Node("b", None)])

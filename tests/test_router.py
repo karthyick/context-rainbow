@@ -11,3 +11,14 @@ def test_router_matches_map_without_loading_unrelated_documents() -> None:
 
     assert [item.document.id for item in selected] == ["auth.refresh-token"]
     assert selected[0].document.color == "red"
+
+
+def test_router_does_not_match_shorter_terms_inside_words() -> None:
+    selected = ContextRainbow(
+        [
+            OkfDocument("auth", "Index", "Auth"),
+            OkfDocument("authoring", "Index", "Authoring"),
+        ]
+    ).route("authoring")
+
+    assert [item.document.id for item in selected] == ["authoring"]

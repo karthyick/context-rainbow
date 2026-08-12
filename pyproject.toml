@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "context-rainbow"
@@ -8,12 +8,32 @@ version = "0.1.0"
 description = "Color-aware OKF context routing for progressively loading repository knowledge."
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Karthick Raja M", email = "Karthickrajam18@gmail.com"}]
+keywords = ["okf", "context", "llm", "agents", "repository", "routing", "clinotes"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = []
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/context_rainbow"]
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "ruff>=0.1.0", "build>=0.10.0", "twine>=4.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/karthyick/context-rainbow"
+Repository = "https://github.com/karthyick/context-rainbow"
+Issues = "https://github.com/karthyick/context-rainbow/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
